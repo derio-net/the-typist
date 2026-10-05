@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/vocab-typer
+base: 70e7d6e8ec6a6bf2157a1edf941c0731f0e3e683
+heads:
+- c70f4b79836c1de3a0fce1686cffc78da6703bb2
+formerly:
+  features:
+  - feat__vocab-typer
+  - 2026-10-05-vocab-typer
+  spec: 2026-10-05-vocab-typer
+  plans:
+    vocab-typer: 2026-10-05-vocab-typer
+  runs:
+    vocab-typer: 2026-10-05-feat-vocab-typer
+  acceptance_merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
+  merge_records:
+  - base: a7f471e7ef71e14c17754625973bb987cf1eb5f4
+    heads:
+    - b7417ba6bec7e25d117a3e3716f94b44389ef97e
+    merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
