@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/vocab-typer-plan2
+base: 12efac50ddbcf05001cb3683c0db11ffbc150f42
+heads:
+- eb8d5871efbecc4224d348506a924837f971032e
+formerly:
+  features:
+  - feat__vocab-typer-plan2
+  - 2026-10-06-vocab-typer-plan2
+  spec: 2026-10-06-vocab-typer-plan2
+  plans:
+    vocab-typer-plan2: 2026-10-06-vocab-typer-plan2
+  runs:
+    vocab-typer-plan2: 2026-10-05-feat-vocab-typer-plan2
+  acceptance_merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
+  merge_records:
+  - base: a7f471e7ef71e14c17754625973bb987cf1eb5f4
+    heads:
+    - b7417ba6bec7e25d117a3e3716f94b44389ef97e
+    merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
