@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/ux-flight-and-pacing
+base: fcdca026d2b9bbc38e9048cd4875d4e442a0cb86
+heads:
+- 78815e5d19233bd94dcc089269904194e688b75d
+formerly:
+  features:
+  - feat__ux-flight-and-pacing
+  - 2026-10-06-ux-flight-and-pacing
+  spec: 2026-10-06-ux-flight-and-pacing
+  plans:
+    ux-flight-and-pacing: 2026-10-06-ux-flight-and-pacing
+  runs:
+    ux-flight-and-pacing: 2026-10-06-feat-ux-flight-and-pacing
+  acceptance_merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
+  merge_records:
+  - base: a7f471e7ef71e14c17754625973bb987cf1eb5f4
+    heads:
+    - b7417ba6bec7e25d117a3e3716f94b44389ef97e
+    merged: b7417ba6bec7e25d117a3e3716f94b44389ef97e
