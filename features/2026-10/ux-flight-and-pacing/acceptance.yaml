@@ -1,0 +1,144 @@
+# Acceptance rows owned by one feature (spec 2026-11-04-repo-feature-settings R16).
+# The effective matrix is a fold over every fragment in this directory
+# (`fr acceptance status`); it is never stored. Write rows with
+# `fr acceptance add` / `set-status`, never by hand. Keep `rows:` before
+# `amendments:`.
+schema_version: 2
+feature: 2026-10-06-ux-flight-and-pacing
+repo: derio-net/the-typist
+rows:
+  - id: stack-flight
+    capability: Gameplay
+    acceptance: A destroyed mothership's children fly up to just below the HUD in bands,
+      the forms ship lowest and the sentences above it longest-first, and they never
+      overlap the HUD.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R1
+    - spec:2026-10-06-ux-flight-and-pacing#R2
+    levels:
+      unit:
+      - the-typist:tests/engine/world.test.ts
+    status: unwired
+    notes: Verified by vitest unit tests; the suite runs in the Pages workflow on pushes
+      to main, not on PRs, so the row is not ci.
+    visual:
+      states:
+      - stack-apex-at-hud-from-high-wreck
+      - stack-apex-at-hud-from-low-wreck
+      - forms-ship-lowest
+      - longest-sentence-highest
+      - record-without-forms
+      - record-without-examples
+      interactions:
+      - destroy-mothership-stack-flies-to-top
+  - id: adaptive-pace
+    capability: Gameplay
+    acceptance: Ship speed follows the player's measured typing rate, calibrated over
+      the first 50 letters and remembered between sessions, so that every ship of a
+      stack can be typed with 1.5x slack; waves do not speed ships up.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R3
+    - spec:2026-10-06-ux-flight-and-pacing#R4
+    - spec:2026-10-06-ux-flight-and-pacing#R5
+    levels:
+      unit:
+      - the-typist:tests/engine/world.test.ts
+      - the-typist:tests/engine/pace.test.ts
+      - the-typist:tests/session/controller.test.ts
+      - the-typist:tests/platform/pace-store.test.ts
+      - the-typist:tests/ui/app.test.ts
+    status: unwired
+    notes: Verified by vitest unit tests; the suite runs in the Pages workflow on pushes
+      to main, not on PRs, so the row is not ci.
+  - id: live-session-check
+    capability: Gameplay
+    acceptance: On the published site, a played session shows the new stack flight and
+      order, speech on attack, typing-matched speed, a non-character voice, and progress
+      and pace surviving a reload and moving between browsers by export and import.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R1
+    - spec:2026-10-06-ux-flight-and-pacing#R10
+    levels: {}
+    status: walked
+    notes: walked by the operator on the published site, 2026-11-02 (all six checks
+      passed)
+    verify: live
+    walks:
+    - strategy: live
+      harness: human
+      model: none
+      outcome: pass
+      at: '2026-11-02T21:27:20Z'
+      evidence: 'Operator walk 2026-11-02 on the published site (derio-net.github.io/the-typist):
+        new stack flight and order shown; speech on attack; typing-matched speed; non-character
+        voice; progress and pace survive a reload; progress and pace move between browsers
+        by export and import. All six passed.'
+  - id: speech-on-attack
+    capability: Learning
+    acceptance: A ship's German text is spoken once, when the player first attacks it,
+      not when it is destroyed.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R6
+    levels:
+      unit:
+      - the-typist:tests/ui/app.test.ts
+    status: unwired
+    notes: Verified by vitest app tests (spoken once at lock, one-keystroke ships, a
+      throwing say). The suite runs in the Pages workflow on pushes to main, not on
+      PRs, so the row is not ci.
+  - id: voice-choice
+    capability: Learning
+    acceptance: The game speaks with the best German voice available, and the player
+      can pick and test another voice in Settings, with a hint on installing better
+      ones.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R7
+    - spec:2026-10-06-ux-flight-and-pacing#R8
+    levels:
+      unit:
+      - the-typist:tests/platform/voices.test.ts
+      - the-typist:tests/platform/tts.test.ts
+      - the-typist:tests/platform/settings.test.ts
+      - the-typist:tests/ui/panels.test.ts
+      - the-typist:tests/ui/app.test.ts
+    status: unwired
+    notes: Verified by vitest unit tests (ranking, TTS selection and late voices, settings,
+      the picker, Test and hint, app wiring). The suite runs in the Pages workflow on
+      pushes to main, not on PRs, so the row is not ci.
+    visual:
+      states:
+      - voice-picker-automatic-first-ranked
+      - voice-install-hint
+      - no-german-voice-picker-disabled
+      interactions:
+      - pick-voice-and-test
+  - id: progress-portability
+    capability: Learning
+    acceptance: Progress is protected from browser cleanup where the browser allows,
+      Settings says whether it is, and the player can export progress to a file and
+      import it in another browser, with invalid files rejected without changes.
+    origin:
+    - spec:2026-10-06-ux-flight-and-pacing#R9
+    - spec:2026-10-06-ux-flight-and-pacing#R10
+    levels:
+      unit:
+      - the-typist:tests/srs/portable.test.ts
+      - the-typist:tests/srs/store.test.ts
+      - the-typist:tests/ui/panels.test.ts
+      - the-typist:tests/ui/app.test.ts
+      ui:
+      - the-typist:tests/e2e/smoke.spec.ts
+    status: unwired
+    notes: Verified by vitest unit tests and the Playwright export/clear/import round
+      trip; the suite runs in the Pages workflow on pushes to main, not on PRs, so the
+      row is not ci.
+    visual:
+      states:
+      - storage-line-protected
+      - storage-line-may-be-cleared
+      - storage-line-memory
+      - import-success-message
+      - import-invalid-file-error
+      interactions:
+      - export-progress-download
+      - import-progress-file
